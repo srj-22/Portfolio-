@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soorej S — Portfolio</title>
+  <meta name="description" content="Portfolio of Soorej S — B.Tech Computer Science graduate focused on AI Video Annotation, Content Review, Data Science, and Structured Quality Analysis." />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef1f7;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #dfe4ee;
+      --accent: #2563eb;
+      --accent-soft: #e8f0fe;
+      --accent-hover: #1d4ed8;
+      --success: #0f766e;
+      --success-bg: #e6f6f4;
+      --shadow: 0 2px 12px rgba(17, 24, 39, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f141e;
+      --surface: #171e2c;
+      --surface-alt: #1f283a;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a3448;
+      --accent: #60a5fa;
+      --accent-soft: #1b2d49;
+      --accent-hover: #93c5fd;
+      --success: #5eead4;
+      --success-bg: #133133;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.875rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Layout */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    section {
+      scroll-margin-top: 4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 1.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      width: fit-content;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--success);
+      background: var(--success-bg);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 5vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-role {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: -0.35rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 66ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.58rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0b111c;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Quick stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    /* Headings */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Filter tabs */
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] .tab-btn.active {
+      color: #0b111c;
+    }
+
+    /* Work items */
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .work-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .work-item.hidden {
+      display: none;
+    }
+
+    .work-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .work-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .work-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .work-bullets {
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.15rem;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* SVG analytics preview */
+    .svg-preview {
+      margin-top: 0.35rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+    }
+
+    .svg-caption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      text-align: center;
+    }
+
+    /* Annotation Sample Widget */
+    .demo-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .demo-layout {
+        grid-template-columns: 1.05fr 1fr;
+        align-items: start;
+      }
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .frame-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.65rem;
+    }
+
+    .frame-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+    }
+
+    .demo-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+    }
+
+    .checklist li {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.55rem 0.75rem;
+    }
+
+    .checklist strong {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--accent);
+      margin-bottom: 0.1rem;
+    }
+
+    /* Skills & Education */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 680px) {
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .skill-group h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .edu-item + .edu-item {
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .edu-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .edu-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 0.5rem 1rem 2rem;
+    }
+
+    @media print {
+      header, .theme-btn, .tabs, .hero-actions {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #111827;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .work-item.hidden {
+        display: flex !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top">Soorej S</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#work">Experience</a>
+        <a href="#sample">Review Sample</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">Dark</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="card hero">
+      <span class="status-pill">Open to Remote &amp; Entry-Level Roles</span>
+      <h1>Soorej S</h1>
+      <p class="hero-role">AI Video Annotation &amp; Content Review · CS &amp; Data Graduate</p>
+      <p>
+        Detail-oriented B.Tech Computer Science graduate from Kerala, India with strong English fluency,
+        analytical problem-solving ability, and hands-on familiarity with data workflows, visual quality
+        review, and modern digital tools. Focused on producing consistent, objective labels that strengthen
+        AI and machine learning datasets.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:soorejs22@gmail.com">Email Me</a>
+        <a class="btn btn-secondary" href="#sample">View Annotation Sample</a>
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print Summary</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value">B.Tech CS</div>
+          <div class="stat-label">APJ Abdul Kalam Tech Univ. · 6.7 CGPA</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">96.7%ile</div>
+          <div class="stat-label">KMAT Analytical &amp; English Aptitude</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">English / Malayalam</div>
+          <div class="stat-label">Fluent Reading, Writing &amp; Speaking</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">Canva · CapCut</div>
+          <div class="stat-label">+ Google Sheets &amp; Excel</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work, Projects & Training -->
+    <section id="work">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Experience, Projects &amp; Training</h2>
+          <p class="section-sub">Filter by category to explore relevant work.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filter items">
+          <button class="tab-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="tab-btn" type="button" data-filter="experience" role="tab" aria-selected="false">Experience</button>
+          <button class="tab-btn" type="button" data-filter="projects" role="tab" aria-selected="false">Projects</button>
+          <button class="tab-btn" type="button" data-filter="training" role="tab" aria-selected="false">Training</button>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <!-- Experience -->
+        <article class="card work-item" data-category="experience">
+          <div class="work-top">
+            <div>
+              <div class="work-title">AI &amp; Data Science Intern</div>
+              <div class="work-meta">Internship Experience · Structured Data &amp; AI Workflows</div>
+            </div>
+            <span class="badge">Experience</span>
+          </div>
+          <ul class="work-bullets">
+            <li>Supported data-driven workflows requiring careful organization, verification, and adherence to project guidelines.</li>
+            <li>Built a practical understanding of how clean, consistent, accurately documented inputs improve AI and machine learning model quality.</li>
+            <li>Practiced methodical troubleshooting and close attention to edge cases when reviewing structured records.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">AI &amp; ML Data Awareness</span>
+            <span class="tag">Guideline Adherence</span>
+            <span class="tag">Quality Verification</span>
+          </div>
+        </article>
+
+        <!-- Project -->
+        <article class="card work-item" data-category="projects">
+          <div class="work-top">
+            <div>
+              <div class="work-title">Personal Performance Analytics Web Application</div>
+              <div class="work-meta">September 2026 · Responsive Web App + Google Sheets Integration</div>
+            </div>
+            <span class="badge">Project</span>
+          </div>
+          <ul class="work-bullets">
+            <li>Designed and customized a mobile-first web app connected to Google Sheets for tracking scores, accuracy trends, and percentiles.</li>
+            <li>Implemented interactive category filters, editable threshold zones, milestone peak markers, countdown timers, and dark/light theme support.</li>
+            <li>Reviewed visual hierarchy, spacing, and mobile readability iteratively to maintain consistent presentation across screen sizes.</li>
+          </ul>
+          <div class="svg-preview" aria-label="Illustrative layout diagram of analytics web app">
+            <svg viewBox="0 0 420 110" width="100%" height="auto" role="img" aria-label="Illustrative accuracy and milestone chart preview">
+              <rect x="0" y="0" width="420" height="110" rx="8" fill="none" />
+              <line x1="28" y1="24" x2="404" y2="24" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="4 4" />
+              <line x1="28" y1="54" x2="404" y2="54" stroke="currentColor" stroke-opacity="0.12" />
+              <line x1="28" y1="84" x2="404" y2="84" stroke="currentColor" stroke-opacity="0.18" />
+              <rect x="28" y="24" width="376" height="18" fill="#0f766e" fill-opacity="0.14" rx="2" />
+              <polyline fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+                points="36,78 96,65 156,69 216,48 276,52 336,34 394,28" />
+              <circle cx="36" cy="78" r="3.5" fill="#2563eb" />
+              <circle cx="96" cy="65" r="3.5" fill="#2563eb" />
+              <circle cx="156" cy="69" r="3.5" fill="#2563eb" />
+              <circle cx="216" cy="48" r="3.5" fill="#2563eb" />
+              <circle cx="276" cy="52" r="3.5" fill="#2563eb" />
+              <circle cx="336" cy="34" r="3.5" fill="#2563eb" />
+              <circle cx="394" cy="28" r="4.8" fill="#0f766e" />
+              <text x="28" y="16" font-size="9" fill="currentColor" fill-opacity="0.65">Illustrative trend zone · threshold band · peak marker</text>
+              <text x="330" y="99" font-size="9" fill="currentColor" fill-opacity="0.55">Responsive UI</text>
+            </svg>
+            <div class="svg-caption">Illustrative schematic of threshold zone, trend line, and milestone peak marker</div>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Google Sheets</span>
+            <span class="tag">Data Visualization</span>
+            <span class="tag">Dark &amp; Light Mode</span>
+            <span class="tag">Responsive Layout</span>
+          </div>
+        </article>
+
+        <!-- Training -->
+        <article class="card work-item" data-category="training">
+          <div class="work-top">
+            <div>
+              <div class="work-title">Learn Ethical Hacking (In Malayalam)</div>
+              <div class="work-meta">offensonline.com · Instructor: Farhan Bin Fazil · Completed March 2026</div>
+            </div>
+            <span class="badge">Training</span>
+          </div>
+          <ul class="work-bullets">
+            <li>Completed structured, self-directed technical coursework reinforcing systematic observation, rule-based checking, and clear documentation habits.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Structured Analysis</span>
+            <span class="tag">Self-Directed Learning</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Video Frame Review Sample -->
+    <section id="sample" class="card">
+      <div class="section-head" style="margin-bottom: 0.75rem;">
+        <div>
+          <h2 class="section-title">Illustrative Video Frame Review Sample</h2>
+          <p class="section-sub">Switch tabs to preview an objective, guideline-focused annotation breakdown on a sample scene.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Annotation dimensions">
+          <button class="tab-btn active" type="button" data-sample="quality" role="tab" aria-selected="true">Framing &amp; Quality</button>
+          <button class="tab-btn" type="button" data-sample="objects" role="tab" aria-selected="false">Objects &amp; Actors</button>
+          <button class="tab-btn" type="button" data-sample="motion" role="tab" aria-selected="false">Movement &amp; Interaction</button>
+        </div>
+      </div>
+
+      <div class="demo-layout">
+        <div class="frame-box">
+          <svg viewBox="0 0 360 210" width="100%" height="auto" role="img" aria-label="Illustrative street crossing video frame wireframe">
+            <rect x="0" y="0" width="360" height="210" rx="8" fill="#1e293b" />
+            <!-- Sky & road -->
+            <rect x="0" y="138" width="360" height="72" fill="#334155" />
+            <rect x="20" y="162" width="46" height="8" rx="2" fill="#e2e8f0" fill-opacity="0.7" />
+            <rect x="92" y="162" width="46" height="8" rx="2" fill="#e2e8f0" fill-opacity="0.7" />
+            <rect x="164" y="162" width="46" height="8" rx="2" fill="#e2e8f0" fill-opacity="0.7" />
+            <rect x="236" y="162" width="46" height="8" rx="2" fill="#e2e8f0" fill-opacity="0.7" />
+            <!-- Bounding box: pedestrian -->
+            <rect x="86" y="76" width="54" height="94" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" />
+            <circle cx="113" cy="96" r="11" fill="#93c5fd" />
+            <rect x="99" y="110" width="28" height="46" rx="8" fill="#60a5fa" />
+            <rect x="87" y="61" width="66" height="14" rx="3" fill="#0284c7" />
+            <text x="92" y="71" font-size="8.5" font-weight="600" fill="#ffffff">person_01</text>
+            <!-- Bounding box: vehicle -->
+            <rect x="208" y="102" width="126" height="60" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" />
+            <rect x="218" y="116" width="106" height="32" rx="7" fill="#6ee7b7" />
+            <circle cx="240" cy="150" r="10" fill="#0f172a" />
+            <circle cx="302" cy="150" r="10" fill="#0f172a" />
+            <rect x="208" y="87" width="66" height="14" rx="3" fill="#059669" />
+            <text x="213" y="97" font-size="8.5" font-weight="600" fill="#ffffff">vehicle_02</text>
+            <!-- Motion arrow -->
+            <line x1="142" y1="126" x2="184" y2="126" stroke="#fbbf24" stroke-width="2.4" />
+            <polygon points="184,121 194,126 184,131" fill="#fbbf24" />
+            <!-- Safe crop border -->
+            <rect x="8" y="8" width="344" height="194" rx="4" fill="none" stroke="#f8fafc" stroke-opacity="0.22" stroke-width="1" />
+            <text x="16" y="24" font-size="9" fill="#f8fafc" fill-opacity="0.8">SAMPLE CLIP · 00:04.12 · ILLUSTRATIVE DIAGRAM</text>
+          </svg>
+          <div class="frame-label">
+            <span>Illustrative wireframe only</span>
+            <span>Objective rubric format</span>
+          </div>
+        </div>
+
+        <div class="demo-panel" id="samplePanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Skills & Tools -->
+    <section id="skills" class="two-col">
+      <div class="card skill-group">
+        <h3>Annotation &amp; Analytical Skills</h3>
+        <div class="tag-row">
+          <span class="tag">Visual Clarity &amp; Framing Review</span>
+          <span class="tag">Objective Description Writing</span>
+          <span class="tag">Guideline &amp; Rubric Adherence</span>
+          <span class="tag">Close Attention to Detail</span>
+          <span class="tag">Consistency Verification</span>
+          <span class="tag">Pattern Recognition</span>
+          <span class="tag">Complex Problem Solving</span>
+          <span class="tag">Methodical Troubleshooting</span>
+        </div>
+      </div>
+
+      <div class="card skill-group">
+        <h3>Tools &amp; Languages</h3>
+        <div class="tag-row">
+          <span class="tag">Canva</span>
+          <span class="tag">CapCut</span>
+          <span class="tag">Google Sheets</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Fast Tool Adoption</span>
+          <span class="tag">English (Fluent — R/W/S)</span>
+          <span class="tag">Malayalam (Fluent)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="card">
+      <h2 class="section-title" style="margin-bottom: 0.75rem;">Education &amp; Aptitude</h2>
+      <div class="edu-item">
+        <div class="edu-title">Bachelor of Technology (B.Tech) in Computer Science</div>
+        <div class="edu-sub">APJ Abdul Kalam Technological University · CGPA: 6.7 / 10</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-title">Kerala Management Aptitude Test (KMAT) — 96.7 Percentile</div>
+        <div class="edu-sub">Strong demonstrated aptitude in English comprehension, quantitative reasoning, and analytical thinking.</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="card">
+      <h2 class="section-title" style="margin-bottom: 0.35rem;">Get in Touch</h2>
+      <p class="section-sub" style="margin-bottom: 0.9rem;">
+        Available for AI video annotation, content review, and entry-level technical or data opportunities.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:soorejs22@gmail.com">soorejs22@gmail.com</a>
+        <span class="btn btn-secondary" style="cursor: default;">Kerala, India</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Soorej S · Portfolio
+  </footer>
+
+  <script>
+    (function () {
+      // Theme toggle with safe storage fallback
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        toggleBtn.textContent = theme === "dark" ? "Light" : "Dark";
+        toggleBtn.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      }
+
+      try {
+        const saved = localStorage.getItem("portfolio_theme");
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        }
+      } catch (e) {}
+
+      toggleBtn.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem("portfolio_theme", next);
+        } catch (e) {}
+      });
+
+      // Work filters
+      const filterButtons = document.querySelectorAll("[data-filter]");
+      const workItems = document.querySelectorAll(".work-item");
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-filter");
+          filterButtons.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          workItems.forEach(function (item) {
+            const cat = item.getAttribute("data-category");
+            const show = target === "all" || cat === target;
+            item.classList.toggle("hidden", !show);
+          });
+        });
+      });
+
+      // Illustrative annotation sample panel
+      const samples = {
+        quality: [
+          { label: "Camera Angle", text: "Eye-level, static wide shot oriented perpendicular to the crosswalk." },
+          { label: "Clarity & Lighting", text: "Clear subject separation with even simulated contrast; no motion blur or glare across bounding regions." },
+          { label: "Occlusion Check", text: "Both primary subjects are fully visible inside the safe frame with zero edge cropping." }
+        ],
+        objects: [
+          { label: "person_01 (Left Foreground)", text: "Single upright pedestrian positioned left of center, aligned inside the marked crosswalk lane." },
+          { label: "vehicle_02 (Right Midground)", text: "Single passenger vehicle oriented left toward the crosswalk boundary, separated by clear open space." },
+          { label: "Consistency Rule", text: "Persistent IDs retained across consecutive frames so downstream models can track objects accurately." }
+        ],
+        motion: [
+          { label: "Trajectory", text: "person_01 progresses left-to-right across the horizontal crosswalk markings (indicated by directional arrow)." },
+          { label: "Interaction State", text: "No physical contact or overlap between person_01 and vehicle_02 at timestamp 00:04.12." },
+          { label: "Description Style", text: "Strictly literal, frame-verifiable wording — avoids inferring driver intent or unshown future actions." }
+        ]
+      };
+
+      const sampleButtons = document.querySelectorAll("[data-sample]");
+      const samplePanel = document.getElementById("samplePanel");
+
+      function renderSample(key) {
+        const rows = samples[key] || samples.quality;
+        const list = document.createElement("ul");
+        list.className = "checklist";
+        rows.forEach(function (row) {
+          const li = document.createElement("li");
+          const strong = document.createElement("strong");
+          strong.textContent = row.label;
+          const span = document.createElement("span");
+          span.textContent = row.text;
+          li.appendChild(strong);
+          li.appendChild(span);
+          list.appendChild(li);
+        });
+        samplePanel.innerHTML = "";
+        samplePanel.appendChild(list);
+      }
+
+      sampleButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const key = btn.getAttribute("data-sample");
+          sampleButtons.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          renderSample(key);
+        });
+      });
+
+      renderSample("quality");
+    })();
+  </script>
+</body>
+</html>
